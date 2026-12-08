@@ -1,8 +1,9 @@
-# Breakwaters Recruitment Platform
+# Breakwaters Recruitment Platform (prototype)
 
-> A human centered recruitment management system that connects qualified candidates with verified companies.
+> A student prototype of a recruitment management system, built with input from a South African recruitment agency. It was never put into production, but it is where the ideas behind [Tacit](https://keaganboucher.com/work/tacit/) started.
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Status-Archived%20prototype-lightgrey" />
   <img src="https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=white" />
   <img src="https://img.shields.io/badge/Backend-Express-000000?logo=express&logoColor=white" />
   <img src="https://img.shields.io/badge/API-Node.js-339933?logo=node.js&logoColor=white" />
@@ -11,288 +12,243 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Storage-Cloudflare%20R2-F38020?logo=cloudflare&logoColor=white" />
-  <img src="https://img.shields.io/badge/Frontend%20Hosting-Hostinger-673de6?logo=hostinger&logoColor=white" />
-  <img src="https://img.shields.io/badge/API%20Hosting-Render-46E3B7?logo=render&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-BUSL--1.0-blue" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/github/stars/KeaganCB-OW/breakwaters-website?style=social" />
-  <img src="https://img.shields.io/github/last-commit/KeaganCB-OW/breakwaters-website" />
-  <img src="https://img.shields.io/badge/Made%20in-%E2%9D%A4%EF%B8%8F%20South%20Africa-red" />
-  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?logo=github" />
+  <img src="https://img.shields.io/badge/License-BSL--1.0-blue" />
+  <img src="https://img.shields.io/github/last-commit/Keagan-Boucher/breakwaters-website" />
+  <img src="https://img.shields.io/badge/Made%20in-South%20Africa-red" />
 </p>
 
 ---
 
-## Project Header
-
 <p align="center">
-  <img src="./documentation/mockups/Breakwaters-project-header.png" alt="Project Header" width="100%">
+  <img src="./documentation/mockups/Breakwaters-project-header.png" alt="Breakwaters Recruitment Platform header" width="100%">
 </p>
 
-### Project title block
+## Contents
 
-- **Name:** Breakwaters Recruitment Platform  
-- **Type of digital solution:** Full stack web application  
-- **Primary purpose:** Manage the recruitment lifecycle from client intake to company placement  
-- **Author:** Keagan Boucher  
-
-### Table of contents
-
-1. [Project Header](#project-header)  
-2. [About The Project](#about-the-project)  
-3. [Getting Started](#getting-started)  
-4. [Project Features](project-features)  
-5. [Development Process](development-process)  
-6. [Final Outcome](#final-outcome)  
-7. [Conclusion](#conclusion)  
-8. [Footer](#footer)
+1. [Project status](#project-status)
+2. [About the project](#about-the-project)
+3. [What it does](#what-it-does)
+4. [Built with](#built-with)
+5. [Getting started](#getting-started)
+6. [How it was built](#how-it-was-built)
+7. [What I learnt](#what-i-learnt)
+8. [Licence](#licence)
+9. [Author and acknowledgements](#author-and-acknowledgements)
 
 ---
 
-## About The Project
+## Project status
 
-### Short project description
+**Archived.** This was my DV200 project at Open Window in my second year (August to November 2025), built in consultation with Breakwaters Recruiting. The agency did not adopt it, and the platform has since been retired.
 
-Breakwaters is a recruitment management platform that helps agencies match job seekers with verified companies in a transparent and structured way. Clients submit their CVs through a guided intake flow and recruitment officers review and assign candidates to companies through an internal dashboard. The system tracks status changes so that the team can see where a candidate is in the process, from first contact to interview and placement.
+A few things to know before you read on:
 
-The aim is to move away from generic job boards and toward a curated, human centered process where recruitment officers remain in control of the matching, but are supported by clear tools and consistent data.
+- **This is not the Breakwaters website.** The live site at breakwatersrecruitment.co.za is a separate, static marketing site that I built for the agency as freelance work. Its code lives in a private repository and none of it is in this repo.
+- **The deployment is offline.** The API on Render and the database are no longer running, so the project only works if you set it up locally with your own services.
+- **It led to Tacit.** This is where I first learnt how recruitment work actually runs, and that groundwork became [Tacit](https://keaganboucher.com/work/tacit/), an AI placement dashboard that remembers what recruiters learn in interviews.
 
-### Built with
+---
 
-- React and React Router  
-- Node.js and Express  
-- MySQL (Hostinger managed database)  
-- JWT and bcrypt for authentication and role based access control  
-- Axios for API requests  
-- Cloudflare R2 for CV storage  
-- Nodemailer with Hostinger SMTP for email notifications  
+## About the project
 
-### Core UI mockups
+Breakwaters was a platform for matching job seekers with verified companies. Job seekers submitted their details and CV through a guided intake flow, and recruitment officers reviewed, verified and assigned them to companies from an internal dashboard. Every status change was tracked, so the team could see where a candidate was from first contact to placement.
+
+The idea was a curated, human-led alternative to generic job boards: officers stay in control of the matching, with proper tools and consistent data behind them.
 
 <p align="center">
-  <img src="./documentation/mockups/homepage-desktop.png" alt="Homepage mockup" width="48%" />
-  <img src="./documentation/mockups/ro-dashboard.png" alt="Recruitment officer dashboard mockup" width="48%" />
+  <img src="./documentation/mockups/homepage-desktop.png" alt="Homepage" width="48%" />
+  <img src="./documentation/mockups/ro-dashboard.png" alt="Recruitment officer dashboard" width="48%" />
 </p>
 
 <p align="center">
-  <img src="./documentation/mockups/client-intake.png" alt="Client intake form mockup" width="48%" />
-  <img src="./documentation/mockups/login-screen.png" alt="Login screen mockup" width="48%" />
+  <img src="./documentation/mockups/client-intake.png" alt="Client intake form" width="48%" />
+  <img src="./documentation/mockups/login-screen.png" alt="Login screen" width="48%" />
 </p>
 
 ---
 
-## Getting Started
+## What it does
 
-All repositories require installation instructions. This section explains how to clone and run the project locally.
+### For job seekers
+
+- Sign up, then complete a multi-step intake form covering personal details, skills and career preferences.
+- Upload a CV as a PDF. It is stored in Cloudflare R2 and linked to the candidate's profile.
+- Track their own application from a client application page.
+
+### For recruitment officers
+
+- A dashboard of new and in-progress candidates, with filters for status and company.
+- Review candidate details, open CVs through short-lived signed URLs, verify information and update statuses.
+- Suggest and assign candidates to registered companies, with each assignment tracked over time.
+- Share a candidate's profile with a company through a signed, expiring link sent by email.
+
+### For companies
+
+- Register a business account and manage a company profile.
+- See the candidates suggested to them, plus basic stats.
+
+### Platform and security
+
+- JWT authentication with bcrypt-hashed passwords and role-based access for job seekers, companies and recruitment officers.
+- Helmet security headers, plus rate limiting on the API and stricter limits on the auth routes.
+- Email notifications through Nodemailer when a candidate's status changes or they are suggested to a company.
+
+<p align="center">
+  <img src="./documentation/mockups/client-view.png" alt="Client view" width="48%" />
+  <img src="./documentation/mockups/client-manage.png" alt="Client management" width="48%" />
+</p>
+
+<p align="center">
+  <img src="./documentation/mockups/candidate-list.png" alt="Candidate list" width="48%" />
+</p>
+
+---
+
+## Built with
+
+| Layer | Choice |
+| --- | --- |
+| Frontend | React (Create React App), React Router, TanStack Query, GSAP and Motion |
+| API | Node.js and Express, with Helmet, CORS and express-rate-limit |
+| Database | MySQL (via `mysql2`) |
+| Auth | JWT and bcrypt, with role-based middleware |
+| File storage | Cloudflare R2 through the AWS S3 SDK, with signed URLs for CV access |
+| Email | Nodemailer over SMTP |
+| Hosting (while live) | Hostinger for the frontend, database and mail, Render for the API |
+
+---
+
+## Getting started
+
+These steps run the prototype locally. You need your own MySQL database, Cloudflare R2 bucket and SMTP mailbox, because the original services are no longer running.
 
 ### Prerequisites
 
-- Node.js 18 or higher  
-- npm or yarn  
-- MySQL Server 8 or compatible Hostinger database  
-- Cloudflare R2 bucket and credentials  
-- Hostinger account for hosting and SMTP mail  
+- Node.js 18 or later and npm
+- MySQL 8 or compatible
+- A Cloudflare R2 bucket with an access key
+- An SMTP account for sending email
 
-### How to install
+### 1. Clone and install
 
-1. **Clone the repository**
+```bash
+git clone https://github.com/Keagan-Boucher/breakwaters-website.git
+cd breakwaters-website
 
-   ```bash
-   git clone https://github.com/KeaganCB-OW/breakwaters-website.git
-   cd breakwaters-website
-   ```
+cd server && npm install
+cd ../client && npm install
+```
 
-2. **Install dependencies**
+### 2. Set up the database
 
-   ```bash
-   # Backend
-   cd server
-   npm install
+There is no migration or schema script in this repo. Create a MySQL database and build the tables from the entity relationship diagram in [`documentation/`](./documentation) (users, clients, companies, CVs and assignments).
 
-   # Frontend
-   cd ../client
-   npm install
-   ```
+### 3. Environment variables
 
-3. **Environment configuration**
+Create `server/.env`:
 
-   Create a `.env` file in the `server` folder with values similar to:
+```env
+PORT=5000
+CLIENT_ORIGIN=http://localhost:3000
+APP_URL=http://localhost:3000
 
-   ```env
-   DB_HOST=your-hostinger-db-host
-   DB_PORT=3306
-   DB_USER=your-db-user
-   DB_PASS=your-db-password
-   DB_NAME=breakwaters
-   DB_SSL=true
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=your-db-user
+DB_PASSWORD=your-db-password
+DB_NAME=breakwaters
+DB_POOL_LIMIT=10
 
-   JWT_SECRET=your-jwt-secret
-   TOKEN_EXPIRY=1d
-   BCRYPT_ROUNDS=12
-   CLIENT_ORIGIN=http://localhost:3000
+JWT_SECRET=a-long-random-string
+SHARE_LINK_SECRET=another-long-random-string
+SHARE_LINK_TTL_SECONDS=3600
 
-   MAIL_HOST=smtp.hostinger.com
-   MAIL_PORT=587
-   MAIL_SECURE=false
-   MAIL_USER=no-reply@yourdomain.com
-   MAIL_PASS=your-mail-password
-   MAIL_FROM="Breakwaters <no-reply@yourdomain.com>"
+MAIL_HOST=smtp.your-provider.com
+MAIL_PORT=587
+MAIL_USER=no-reply@yourdomain.com
+MAIL_PASS=your-mail-password
+MAIL_FROM="Breakwaters <no-reply@yourdomain.com>"
 
-   APP_URL=http://localhost:3000
+S3_ACCOUNT_ID=your-cloudflare-account-id
+S3_ACCESS_KEY_ID=your-r2-access-key
+S3_SECRET_ACCESS_KEY=your-r2-secret-key
+S3_BUCKET=your-r2-bucket
+S3_REGION=auto
+CV_SIGNED_URL_TTL=900
+```
 
-   S3_BUCKET=your-r2-bucket
-   S3_ACCOUNT_ID=your-account-id
-   S3_ACCESS_KEY_ID=your-access-key
-   S3_SECRET_ACCESS_KEY=your-secret-key
-   S3_REGION=auto
-   CV_SIGNED_URL_TTL=900
-   ```
+Optional server settings: `API_MAX_BODY_SIZE`, `API_RATE_LIMIT_MAX_REQUESTS`, `AUTH_RATE_LIMIT_MAX_REQUESTS` and `S3_PUBLIC_BASE_URL`. Setting `TEST_ENDPOINT_TOKEN` turns on the email test routes, so leave it unset unless you need them.
 
-   Create a `.env` file in the `client` folder:
+Create `client/.env`:
 
-   ```env
-   VITE_API_URL=http://localhost:5000
-   VITE_APP_NAME=Breakwaters Recruitment Platform
-   VITE_ENABLE_ANALYTICS=false
-   ```
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
 
-4. **Run the project**
+### 4. Run it
 
-   ```bash
-   # Terminal 1 - backend API
-   cd server
-   npm run dev
+```bash
+# Terminal 1: the API on http://localhost:5000
+cd server
+npm run dev
 
-   # Terminal 2 - frontend client
-   cd client
-   npm start
-   ```
-
-The frontend runs on `http://localhost:3000` and the API on `http://localhost:5000` by default.
-
-If you separate your backend and frontend into different repositories for deployment, you can link to the other repository here as part of the installation steps.
+# Terminal 2: the frontend on http://localhost:3000
+cd client
+npm start
+```
 
 ---
 
-## Project Features
+## How it was built
 
-### Main features and functionality
+### Architecture
 
-#### Public client flow
+A three-layer setup:
 
-- Public facing intake form that collects personal details, skills, and career preferences.  
-- CV upload flow that stores PDFs in Cloudflare R2 and links them to the correct client profile.  
-- Automated email confirmation on successful CV submission (where configured).  
-
-#### Recruitment officer dashboard (currently implemented)
-
-- Dashboard that lists new and in progress clients with filters for status and company.  
-- Ability to review client details, view CVs, verify information, and update candidate statuses.  
-- Assignment tools that link clients to registered companies and track those assignments over time.  
-- Optional activity logging so that important actions such as status changes or assignments can be audited later.
-
-#### Platform and security
-
-- JWT based authentication with bcrypt hashed passwords and role based access control.  
-- MySQL database design that separates users, clients, companies, CVs, and assignments.  
-- Clear separation between React frontend and Express backend for easier maintenance and deployment.
-
-#### Planned / future features
-
-- Dedicated company representative dashboard to view assigned candidates.  
-- Richer analytics for recruitment performance and candidate pipelines.  
-- Smarter recommendation tooling for matching candidates to company requirements.
-
-### Feature mockup
-
-<p align="center">
-  <img src="./documentation/mockups/client-view.png" alt="Client view mockup" width="48%" />
-  <img src="./documentation/mockups/client-manage.png" alt="Client Manage mockup" width="48%" />
-</p>
-
-<p align="center">
-  <img src="./documentation/mockups/candidate-list.png" alt="Candidate list view mockup" width="48%" />
-</p>
-
----
-
-## Development Process
-
-This section documents the design and technical decisions made while building the system.
-
-### Architecture overview
-
-The platform uses a classic three layer structure:
-
-- **Frontend:** React single page application that handles routing, forms, and dashboards.  
-- **API layer:** Express server that exposes REST endpoints for authentication, clients, companies, CVs, and assignments.  
-- **Database:** MySQL schema with separate tables for users, clients, companies, CVs, assignments, and optional activity logs.
-
-### Data design
-
-The database is normalised so that a single `users` record links either to a `clients` profile or a `companies` profile. Relationships handle many CVs per client and many assignments between clients and companies.
-
-#### ERD diagram
+- **Frontend:** a React single page app handling routing, the intake flow and the three dashboards. Each API area has its own service module in `client/src/services`.
+- **API:** an Express server with REST routes for auth, clients, companies, CVs, assignments and share links, in `server/src/routes`.
+- **Database:** MySQL, normalised so a single `users` record links to either a client or a company profile, with many CVs per client and many assignments between clients and companies.
 
 <p align="center">
   <img src="./documentation/Entity-Relationship Diagram.png" alt="Entity relationship diagram" width="800">
 </p>
 
-### Key implementation notes
+### Implementation notes
 
-- Authentication routes issue JWTs and store hashes instead of plain text passwords.  
-- Middleware checks roles before allowing access to sensitive endpoints like client lists or assignment management.  
-- CV uploads are handled through a dedicated endpoint that streams files to Cloudflare R2 and stores metadata in the `cvs` table.  
-- Nodemailer integrates with Hostinger SMTP to send status updates when officers change candidate states or assign clients to a company.  
-- The client uses Axios for API calls and React context to manage authentication state and user roles across the app.
+- Passwords are hashed with bcrypt, and logins return a JWT. Role middleware checks every sensitive route, such as client lists and assignments.
+- CVs upload through a dedicated endpoint that streams the file to R2 and stores its metadata in the database. They are only ever read through signed URLs that expire after 15 minutes by default.
+- Share links are signed separately from login tokens and expire after an hour by default, so a company can view one candidate without an account.
 
----
-
-## Final Outcome
+The original project proposal and the UX work (moodboard, wireframes and UI designs) are in [`documentation/`](./documentation) and [`UX-documentation/`](./UX-documentation).
 
 ### Demonstration video
 
-A walkthrough of the deployed application is available here:
-
-- [Breakwaters Recruitment Platform walkthrough](https://drive.google.com/file/d/1_ypvovtx7XAwqgLDi4TmZw9sYt58C3Oh/view?usp=sharing)
-
-### Deployed application
-
-Live site:
-
-- https://breakwatersrecruitment.co.za/
+A walkthrough recorded while the platform was live: [Breakwaters Recruitment Platform walkthrough](https://drive.google.com/file/d/1_ypvovtx7XAwqgLDi4TmZw9sYt58C3Oh/view?usp=sharing)
 
 ---
 
-## Conclusion
+## What I learnt
 
-Breakwaters started as a response to common problems in recruitment workflows, such as scattered candidate data, unverified companies, and poor visibility of candidate progress. The final application provides a central place where recruitment officers can collaborate around the same information and move candidates through a clear, trackable process. Building the platform involved balancing UX decisions with security considerations, especially around how CVs and personal data are stored and accessed.
+This was my first full backend: authentication, role-based access, a relational schema, file storage and transactional email, all wired together and deployed. The hardest parts were configuring R2 securely, getting SMTP working reliably with Nodemailer, and keeping role checks from making the app feel heavy.
 
-During development, the main challenges included configuring secure file storage with Cloudflare R2, integrating Hostinger SMTP with Nodemailer, and managing role based access without making the experience feel heavy or complex. These challenges informed the architecture and led to clearer route structures, better environment configuration, and more robust error handling.
+The bigger lesson was about the problem itself. Building this with a real agency was how I first got to understand recruitment work, and that understanding became the starting point for [Tacit](https://keaganboucher.com/work/tacit/).
 
-Future improvements could include in app messaging between candidates and recruiters, more detailed analytics for recruitment performance, and AI assisted matching that suggests candidates to companies based on skills and role requirements.
+I used OpenAI Codex as a coding agent for a handful of self-contained tasks, each on its own branch that I reviewed and merged myself.
 
 ---
 
-## Footer
+## Licence
 
-### License
+Released under the **Boost Software License 1.0**. See [`LICENSE`](./LICENSE) for the full text.
 
-This project is licensed under the **Business Source License 1.0 (BUSL-1.0)**.  
-See the `LICENSE` file in the repository for the full license text and usage terms.
+---
 
-### Author
+## Author and acknowledgements
 
-**Keagan Boucher**  
+**Keagan Boucher**
 
-- GitHub: [KeaganCB-OW](https://github.com/KeaganCB-OW)  
-- LinkedIn: [Keagan Boucher](https://www.linkedin.com/in/keagan-boucher-0a5820353/)
+- Portfolio: [keaganboucher.com](https://keaganboucher.com)
+- GitHub: [Keagan-Boucher](https://github.com/Keagan-Boucher)
+- LinkedIn: [keagan-boucher](https://www.linkedin.com/in/keagan-boucher/)
 
-### Acknowledgements
-
-- Hostinger for hosting the frontend, database, and SMTP services.  
-- Cloudflare for providing resilient object storage through R2.  
-- Render for running the backend API.  
-- All lecturers and peers who provided feedback throughout the development, especially Tsungai for guidance on full stack implementation.
+Thanks to Breakwaters Recruiting for their input, to my lecturers and peers at Open Window for their feedback, and especially to Tsungai for guidance on the full stack build.
